@@ -17,4 +17,4 @@ def main (args : List String) := do
     | Mode.puzzle => String.append "/Users/mkoh/src/advent-of-code-26/puzzles/day" $ String.append (zeroPad day 2) ".txt")
   let lines := (contents.trimAscii.toString.splitOn "\n")
   let data := lines.map String.toInt!
-  IO.println $ solution part data
+  IO.println $ solution day part data
