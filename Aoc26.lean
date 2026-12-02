@@ -1,17 +1,34 @@
 import Aoc26.Day01
+import Aoc26.Day02
 
-abbrev Solver := List Int → Int
 
-def solutions : Array (Prod Solver Solver) := #[
-  ⟨Day01.part1, Day01.part2⟩,
-  -- ⟨Day02.part1, Day02.part2⟩
+abbrev Solver (α : Type) := α → Int
+abbrev Parser (α : Type) := List String → α
+
+structure Solution where
+  Input: Type
+  part1: Solver Input
+  part2: Solver Input
+  parseInput: Parser Input
+
+instance : Inhabited Solution where
+  default := {
+    Input := Unit
+    part1 := fun _ => 0
+    part2 := fun _ => 0
+    parseInput := fun _ => ()
+  }
+
+def solutions : Array Solution := #[
+  ⟨_, Day01.part1, Day01.part2, Day01.parseInput⟩,
+  ⟨_, Day02.part1, Day02.part2, Day02.parseInput⟩,
 ]
 
-def solution (day part : Nat) : List Int → Int :=
+def solution (day part : Nat) : List String → Int :=
   if day == 0 then panic! "Invalid day"
   else
-    let s := solutions[day - 1]!
+    let ⟨_, part1, part2, parseInput⟩ := solutions[day - 1]!
     match part with
-    | 1 => s.1
-    | 2 => s.2
+    | 1 => (part1 ∘ parseInput)
+    | 2 => (part2 ∘ parseInput)
     | _ => panic! "Invalid part"

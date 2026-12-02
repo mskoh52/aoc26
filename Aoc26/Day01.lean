@@ -2,7 +2,10 @@ import Std
 
 namespace Day01
 
-def count : List Int → Std.TreeMap Int Nat → Std.TreeMap Int Nat
+def parseInput (lines: List String) : List Int :=
+  lines.map String.toInt!
+
+private def count : List Int → Std.TreeMap Int Nat → Std.TreeMap Int Nat
   | x :: xs, counts => count xs (counts.alter x (
       λ x => match x with
         | Option.none => Option.some 1
