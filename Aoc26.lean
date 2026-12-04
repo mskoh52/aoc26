@@ -1,5 +1,6 @@
 import Aoc26.Day01
 import Aoc26.Day02
+import Aoc26.Day03
 
 
 abbrev Solver (α : Type) := α → Int
@@ -22,6 +23,7 @@ instance : Inhabited Solution where
 def solutions : Array Solution := #[
   ⟨_, Day01.part1, Day01.part2, Day01.parseInput⟩,
   ⟨_, Day02.part1, Day02.part2, Day02.parseInput⟩,
+  ⟨_, Day03.part1, Day03.part2, Day03.parseInput⟩,
 ]
 
 def solution (day part : Nat) : List String → Int :=
