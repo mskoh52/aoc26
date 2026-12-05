@@ -43,12 +43,12 @@ def makeSquare (a: Nat × Nat) (sz: Nat) : Square :=
 def part1 (m : Map) : Int :=
   let n := m.n
   let args : List (Nat × Nat × Nat) :=
-    (List.range (n - 1)).flatMap λ x =>
-      (List.range (n - 1)).flatMap λ y =>
-        (List.range' 2 (n - max x y - 1)).map λ sz =>
+    (List.range (n - 1)).flatMap fun x =>
+      (List.range (n - 1)).flatMap fun y =>
+        (List.range' 2 (n - max x y - 1)).map fun sz =>
           (x, y, sz)
 
-  args.map (λ (x, y, sz) => checkSquare m (makeSquare (x, y) sz))
+  args.map (fun (x, y, sz) => checkSquare m (makeSquare (x, y) sz))
   |> List.sum
 
 def rotate (a: Nat × Nat) (sz n i: Nat) : Option Square :=
@@ -60,10 +60,10 @@ def rotate (a: Nat × Nat) (sz n i: Nat) : Option Square :=
     (dy, dx),
     (-dx, dy),
     (-dy, -dx),
-  ].scanl (λ x y => (x.1 + y.1, x.2 + y.2)) (a.1, a.2)
+  ].scanl (fun x y => (x.1 + y.1, x.2 + y.2)) (a.1, a.2)
 
   do
-    guard (candidate.all (λ (x, y) => x ≥ 0 && x ≤ n-1 && y ≥ 0 && y ≤ n-1))
+    guard (candidate.all (fun (x, y) => x ≥ 0 && x ≤ n-1 && y ≥ 0 && y ≤ n-1))
     let [x, y, z, w] := candidate.map (Prod.map Int.toNat Int.toNat) | none
     pure (x, y, z, w)
 
@@ -73,12 +73,12 @@ def checkRotatedSquares (m: Map) (a: Nat × Nat) (sz: Nat) : Nat :=
 def part2 (m: Map) : Int :=
   let n := m.n
   let args : List (Nat × Nat × Nat) :=
-    (List.range (n - 1)).flatMap λ x =>
-      (List.range (n - 1)).flatMap λ y =>
-        (List.range' 2 (n - 1)).map λ sz =>
+    (List.range (n - 1)).flatMap fun x =>
+      (List.range (n - 1)).flatMap fun y =>
+        (List.range' 2 (n - 1)).map fun sz =>
           (x, y, sz)
 
-  args.map (λ (x, y, sz) => checkRotatedSquares m (x, y) sz)
+  args.map (fun (x, y, sz) => checkRotatedSquares m (x, y) sz)
   |>.sum
 
 end Day03

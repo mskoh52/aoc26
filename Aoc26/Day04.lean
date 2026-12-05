@@ -7,13 +7,13 @@ def parseInput (lines: List String) : List String :=
   lines
 
 def bucketByOffset (barcode: String) (s: Nat) : List (List Char) :=
-  barcode.toList.zipIdx.groupByKey (λ (_, i) => i % s)
-  |>.values.map (λ xs => xs.map (·.1))
+  barcode.toList.zipIdx.groupByKey (fun (_, i) => i % s)
+  |>.values.map (fun xs => xs.map (·.1))
 
 def check (barcode : String) (stride : Nat) : Bool :=
   bucketByOffset barcode stride
   |>.map List.eraseDups
-  |>.map (λ xs => xs.filter (· != '?'))
+  |>.map (fun xs => xs.filter (· != '?'))
   |>.all (·.length ≤ 1)
 
 def minInstructions (barcode : String) : Nat :=

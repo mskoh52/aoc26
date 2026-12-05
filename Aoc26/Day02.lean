@@ -22,7 +22,7 @@ def part1 (waypoints : List $ Fin 6) : Int :=
   move 0 waypoints 0
 
 private def sort (waypoints : List $ Fin 6) : List $ Fin 6 :=
-  waypoints.mergeSort (λ a b => (a - 1).val + 1 ≥ (b - 1).val + 1)
+  waypoints.mergeSort (fun a b => (a - 1).val + 1 ≥ (b - 1).val + 1)
 
 def part2 (waypoints : List $ Fin 6) : Int :=
   move 0 (sort waypoints) 0

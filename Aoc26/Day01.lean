@@ -7,7 +7,7 @@ def parseInput (lines: List String) : List Int :=
 
 private def count : List Int → Std.TreeMap Int Nat → Std.TreeMap Int Nat
   | x :: xs, counts => count xs (counts.alter x (
-      λ x => match x with
+      fun x => match x with
         | Option.none => Option.some 1
         | Option.some n => Option.some $ n + 1
   ))
